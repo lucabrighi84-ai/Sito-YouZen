@@ -49,3 +49,6 @@ body[data-layout=photo] .dashboard-preview.web-booking-preview,body[data-layout=
 
 /* Shared introduction to the complete sector workflow. */
 .sector-flow-intro{text-align:center;padding:20px 0 34px}.sector-flow-intro h2{font-size:clamp(32px,3.2vw,48px);line-height:1.12;letter-spacing:-.045em;font-weight:450;color:#302b22;margin:0 auto;max-width:1040px;text-wrap:balance}.sector-flow-intro p{font-size:15px;line-height:1.8;color:#8a7968;margin:20px auto 0;max-width:720px}.sector-flow-intro.wrap{padding-top:24px;padding-bottom:40px}@media(max-width:700px){.sector-flow-intro{padding:20px 4px 25px}.sector-flow-intro h2{font-size:33px;line-height:1.13}.sector-flow-intro p{font-size:12px;line-height:1.75;margin-top:16px}.sector-flow-intro.wrap{padding-top:20px;padding-bottom:32px}}
+
+.hero-piena:after{background:linear-gradient(180deg,transparent 72%,#f7f6f2 100%),linear-gradient(90deg,#f7f6f2e6 0%,#f7f6f2b3 30%,#f7f6f200 52%)}
+@media(max-width:700px){.hero-piena:after{background:linear-gradient(180deg,#f7f6f200 0px,#f7f6f220 130px,#f7f6f2ed 290px,#f7f6f2 345px)}}
