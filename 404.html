@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+<!-- ============================ GOOGLE ANALYTICS 4 + CONSENT MODE v2 ============================ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S3XZKEZSFF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Consenso negato di default finché l'utente non accetta (GDPR / Consent Mode v2)
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+  gtag('js', new Date());
+  gtag('config', 'G-S3XZKEZSFF', { 'anonymize_ip': true });
+  // Ripristina il consenso eventualmente già dato
+  try {
+    if (localStorage.getItem('yz-consent') === 'granted') {
+      gtag('consent', 'update', {
+        'analytics_storage': 'granted',
+        'ad_storage': 'granted',
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted'
+      });
+    }
+  } catch (e) {}
+</script>
+
+<title>Pagina non trovata | YouZen</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#f7f6f2" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+<style>
+:root {
+  --bg: #fffefa;
+  --panel: #fffefa;
+  --panel-2: #fffefa;
+  --text: #625f58;
+  --muted: #625f58;
+  --border: rgba(65,54,40,0.13);
+  --border-strong: rgba(65,54,40,0.14);
+  --orange: #F97316;
+  --orange-2: #EA580C;
+  --orange-glow: rgba(249,115,22,.22);
+  --max: 980px;
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: radial-gradient(1200px 700px at 20% -10%, rgba(34,197,94,.12), transparent 45%),
+    radial-gradient(1000px 600px at 100% 0%, rgba(249,115,22,.16), transparent 40%),
+    var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #a74f24; text-decoration: none; }
+a:hover { color: #a74f24; text-decoration: underline; text-underline-offset: 3px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 24px; }
+
+header { padding: 28px 24px 8px; }
+.topbar {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 1.25rem;
+  color: #292c2d;
+  text-decoration: none;
+}
+.brand .dot { color: var(--orange); }
+.back { color: var(--muted); font-size: 0.95rem; }
+.back:hover { color: #292c2d; text-decoration: none; }
+
+.hero { padding: 24px 24px 10px; }
+.hero-card, .card {
+  max-width: var(--max);
+  margin: 0 auto;
+  background: linear-gradient(180deg, rgba(65,54,40,0.05), rgba(65,54,40,0.02));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+}
+.hero-card {
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, var(--orange-glow), transparent 70%);
+  pointer-events: none;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Sans', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  padding: 6px 12px;
+  border: 1px solid rgba(249,115,22,0.24);
+  border-radius: 999px;
+  background: rgba(249,115,22,0.06);
+  margin-bottom: 16px;
+}
+.eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--orange);
+  box-shadow: 0 0 10px var(--orange);
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.lede { color: var(--muted); max-width: 75ch; font-size: 1.05rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.pill {
+  display: inline-flex;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(65,54,40,0.03);
+  color: #625f58;
+  font-size: .9rem;
+}
+
+main { padding: 24px 24px 56px; }
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+  color: #292c2d;
+}
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 22px 0 8px;
+  color: #292c2d;
+}
+.card { margin-top: 18px; }
+.card p, .card li { color: #625f58; }
+.muted { color: var(--muted); }
+ul { padding-left: 1.2rem; }
+li + li { margin-top: 6px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.note {
+  border-left: 3px solid var(--orange);
+  padding: 8px 0 8px 14px;
+  color: #625f58;
+  background: rgba(249,115,22,0.04);
+  border-radius: 4px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+.table th, .table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.table th {
+  color: #292c2d;
+  font-weight: 600;
+  width: 35%;
+}
+
+.toc {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 24px;
+}
+.toc li { margin: 0; }
+.toc a {
+  display: block;
+  padding: 6px 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.toc a:hover { color: var(--orange); text-decoration: none; }
+
+.footer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 32px 24px 40px;
+  color: var(--muted);
+  font-size: .9rem;
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+}
+.footer-links { margin-top: 12px; display: flex; gap: 18px; flex-wrap: wrap; }
+.footer-links a { color: var(--muted); }
+.footer-links a:hover { color: var(--orange); }
+
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .toc { grid-template-columns: 1fr; }
+  .hero-card, .card { padding: 22px; }
+  .wrap, header, .hero, main, .footer { padding-left: 16px; padding-right: 16px; }
+  .table th { width: 40%; }
+}
+</style>
+<link rel="stylesheet" href="/fonts/fonts.css">
+</head>
+<body class="yz-interno yz-legale">
+<header>
+  <div class="topbar">
+    <a class="brand" href="/">YouZen<span class="dot">.</span></a>
+    <a class="back" href="/">← Torna al sito</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <span class="eyebrow">Errore 404</span>
+    <h1>Questa pagina non c’è</h1>
+    <p class="lede">L’indirizzo è sbagliato oppure la pagina è stata spostata. Da qui ritrovi le parti principali del sito.</p>
+  </div>
+</section>
+
+<main>
+  <section class="card">
+    <h2>Dove vuoi andare?</h2>
+    <ul class="toc">
+      <li><a href="/">Home</a></li>
+      <li><a href="/gestionale-ristorante/">Gestionale per ristoranti</a></li>
+      <li><a href="/gestionale-parrucchiere/">Gestionale per parrucchieri</a></li>
+      <li><a href="/segretaria-ai/">Segretaria AI al telefono</a></li>
+      <li><a href="/fatturazione-elettronica/">Cassa e fatturazione elettronica</a></li>
+      <li><a href="/gestionale-prezzi/">Prezzi</a></li>
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+  </section>
+</main>
+
+<div class="footer wrap">
+  <strong>YouZen di Luca Brighi</strong> · Via del Pino 13, 47923 Rimini (RN)<br>
+  <a href="mailto:info@youzen.it">info@youzen.it</a>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/privacy/">Privacy Policy</a>
+    <a href="/GDPR/">GDPR</a>
+    <a href="#" data-yz-manage>Gestisci cookie</a>
+  </div>
+</div>
+<script defer src="/yz-consent.js?v=20261024"></script>
+<link rel="stylesheet" href="/tema-chiaro.css">
+<link rel="stylesheet" href="/tema-interno.css">
+</body>
+</html>
