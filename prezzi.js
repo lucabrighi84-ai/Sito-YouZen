@@ -4,7 +4,7 @@
   const qa = (s) => [...document.querySelectorAll(s)];
   const euro = (n) => '€' + n.toLocaleString('it-IT', { useGrouping: 'always', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
   const steps = [300, 500, 750, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000];
-  const state = { sector: 'r', plan: 'all', voice: null, pack: null, billing: 3, crmBilling: 12, custom: 500, extras: new Set() };
+  const state = { sector: 'r', plan: true, voice: null, pack: null, billing: 3, custom: 500, extras: new Set() };
   // Stessa tariffa di youzen.it; lo sconto annuale vale sui minuti.
   const tariffa = (min) => (min >= 4000 ? 0.20 : min >= 1500 || state.billing === 12 ? 0.25 : 0.30);
   const prezzoMinuti = (min) => Math.round(min * tariffa(min) * 100) / 100;
@@ -16,31 +16,31 @@
   }
 
   function conto() {
-    const plan = q(`[data-plan="${state.plan}"]`);
+    const plan = state.plan ? q(`.pr-btn[data-sector="${state.sector}"]`) : null;
     const voice = state.voice ? q(`[data-voice="${state.voice}"]`) : null;
     const pack = state.pack ? q(`[data-pack="${state.pack}"]`) : null;
-    const planPrice = plan ? Number(state.crmBilling === 12 ? plan.dataset.annual : plan.dataset.price) : 0;
+    const planYear = plan ? Number(plan.dataset.annuo) : 0;
     const minutes = voice ? (state.voice === 'misura' ? state.custom : Number(voice.dataset.min)) : 0;
     const voicePrice = voice ? prezzoMinuti(minutes) : 0;
     const packPrice = pack ? Number(pack.dataset.price) : 0;
-    // La voce parte senza setup solo con il gestionale in formula annuale.
-    const setup = voice && !(plan && state.crmBilling === 12) ? setupVoce() : 0;
+    // La voce parte senza setup solo con il gestionale.
+    const setup = voice && !plan ? setupVoce() : 0;
     const extras = voice ? [...state.extras].map((k) => q(`[data-extra="${k}"]`)).map((b) => ({ name: b.dataset.name, price: Number(b.dataset.price) })) : [];
     const extrasPrice = extras.reduce((sum, e) => sum + e.price, 0);
     return {
       sector: state.sector === 'r' ? 'Ristoranti' : 'Saloni',
       plan: plan ? plan.dataset.name : '',
-      planPrice,
+      planYear,
       voice: voice ? voice.dataset.name : '',
       minutes,
-      bundle: Boolean(voice && plan && state.crmBilling === 12),
+      bundle: Boolean(voice && plan),
       voicePrice,
       pack: pack ? Number(pack.dataset.pack) : 0,
       packPrice,
       setup,
       extras,
-      month: Math.round(((state.crmBilling === 12 ? 0 : planPrice) + (state.billing === 12 ? 0 : voicePrice) + extrasPrice) * 100) / 100,
-      year: Math.round(((state.crmBilling === 12 ? planPrice : 0) + (state.billing === 12 ? voicePrice : 0)) * 12 * 100) / 100,
+      month: Math.round(((state.billing === 12 ? 0 : voicePrice) + extrasPrice) * 100) / 100,
+      year: Math.round((planYear + (state.billing === 12 ? voicePrice * 12 : 0)) * 100) / 100,
       once: setup + packPrice,
     };
   }
@@ -48,8 +48,7 @@
   function righe(c) {
     const out = [];
     if (c.plan) {
-      const billing = state.crmBilling === 12 ? 'l’anno' : 'ogni 3 mesi';
-      out.push(`Gestionale ${c.plan}: ${euro(c.planPrice * state.crmBilling)} ${billing} (pari a ${euro(c.planPrice)}/mese)`);
+      out.push(`Gestionale ${c.plan}: ${euro(c.planYear)} l’anno`);
       out.push('Modulo fiscale incluso');
     }
     if (c.voice) out.push(`Voce ${c.voice}, ${c.minutes.toLocaleString('it-IT', { useGrouping: 'always' })} minuti${state.billing === 12 ? `, annuale: ${euro(c.voicePrice * 12)}/anno` : `: ${euro(c.voicePrice)}/mese`}`);
@@ -61,29 +60,14 @@
 
   function render() {
     const c = conto();
-    qa('[data-crm-bill]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.crmBill) === state.crmBilling)));
-    qa('[data-period]').forEach((e) => {
-      const price = Number(e.dataset.period);
-      const year = Number(e.dataset.annual);
-      const box = e.previousElementSibling;
-      const annual = state.crmBilling === 12;
-      box.querySelector('b').textContent = euro(annual ? year * 12 : price);
-      box.querySelector('span').textContent = annual ? '/anno' : '/mese';
-      const was = box.querySelector('.pr-was');
-      was.hidden = !(annual && year < price);
-      was.textContent = euro(price * 12);
-      e.textContent = annual ? `pari a ${euro(year)}/mese` : `${euro(price * 3)} ogni 3 mesi`;
-    });
-    qa('[data-annual-preview]').forEach((e) => { e.hidden = state.crmBilling === 12; });
-    qa('[data-plan]').forEach((b) => {
-      const on = b.dataset.plan === state.plan;
-      b.setAttribute('aria-pressed', String(on));
+    qa('.pr-btn[data-sector]').forEach((b) => {
+      const on = state.plan && b.dataset.sector === state.sector;
       b.textContent = on ? `${b.dataset.name} scelto` : `Scegli ${b.dataset.name}`;
     });
-    qa('[data-card]').forEach((card) => card.classList.toggle('is-on', card.dataset.card === state.plan));
+    qa('[data-card]').forEach((card) => card.classList.toggle('is-on', Boolean(state.plan) && card.dataset.card === state.sector));
     qa('[data-voice]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.voice === state.voice)));
     qa('[data-pack]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pack === state.pack)));
-    qa('[data-sector]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sector === state.sector)));
+    qa('[data-sector]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sector === state.sector && (state.plan || !b.matches('.pr-btn')))));
     qa('[data-table]').forEach((t) => { t.hidden = t.dataset.table !== state.sector; });
     qa('[data-r]').forEach((e) => { e.textContent = e.dataset[state.sector]; });
     qa('[data-extra]').forEach((b) => {
@@ -127,9 +111,10 @@
     q('[data-call]').disabled = !c.month && !c.year && !c.once;
   }
 
-  qa('[data-sector]').forEach((b) => b.addEventListener('click', () => { state.sector = b.dataset.sector; render(); }));
-  qa('[data-plan]').forEach((b) => b.addEventListener('click', () => {
-    state.plan = state.plan === b.dataset.plan ? null : b.dataset.plan;
+  qa('[data-sector]').forEach((b) => b.addEventListener('click', () => {
+    // Il bottone della card scelta toglie il gestionale dal conto; le altre scelgono il settore.
+    if (b.matches('.pr-btn')) state.plan = !(state.plan && state.sector === b.dataset.sector);
+    state.sector = b.dataset.sector;
     render();
   }));
   qa('[data-voice]').forEach((b) => b.addEventListener('click', () => { state.voice = state.voice === b.dataset.voice ? null : b.dataset.voice; render(); }));
@@ -138,7 +123,6 @@
     render();
   }));
   qa('[data-bill]').forEach((b) => b.addEventListener('click', () => { state.billing = Number(b.dataset.bill); render(); }));
-  qa('[data-crm-bill]').forEach((b) => b.addEventListener('click', () => { state.crmBilling = Number(b.dataset.crmBill); render(); }));
   q('[data-range]').addEventListener('input', (event) => { state.custom = steps[Number(event.target.value)]; render(); });
   qa('[data-pack]').forEach((b) => b.addEventListener('click', () => { state.pack = state.pack === b.dataset.pack ? null : b.dataset.pack; render(); }));
 
