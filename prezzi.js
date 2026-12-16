@@ -49,7 +49,6 @@
     const out = [];
     if (c.plan) {
       out.push(`Gestionale ${c.plan}: ${euro(c.planYear)} l’anno`);
-      out.push('Modulo fiscale incluso');
     }
     if (c.voice) out.push(`Voce ${c.voice}, ${c.minutes.toLocaleString('it-IT', { useGrouping: 'always' })} minuti${state.billing === 12 ? `, annuale: ${euro(c.voicePrice * 12)}/anno` : `: ${euro(c.voicePrice)}/mese`}`);
     if (c.voice) out.push(c.bundle ? 'Attivazione voce: gratis con il gestionale annuale' : `Attivazione voce: ${euro(c.setup)} una tantum`);
