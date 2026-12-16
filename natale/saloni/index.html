@@ -51,6 +51,7 @@ details[open] .pl{transform:rotate(45deg)}
 <div style="position: relative; overflow: hidden; background: #2a201a; color: #292c2d">
 <img src="/natale/babbo-natale-salone.webp" alt="Babbo Natale con una lunghissima barba chiede un taglio a una parrucchiera in un salone addobbato per le feste" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%">
 <div class="scrim" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(247,246,242,.96) 0%, rgba(247,246,242,.9) 38%, rgba(247,246,242,.45) 54%, rgba(247,246,242,0) 68%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(180deg, rgba(255,254,250,0) 0%, rgba(255,254,250,.7) 55%, #fffefa 100%); pointer-events: none"></div>
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 72px; pointer-events: none">
 <svg width="100%" height="60" viewBox="0 0 100 60" preserveAspectRatio="none" style="position: absolute; inset: 0"><path d="M0 10 Q25 90 50 10 Q75 90 100 10" fill="none" stroke="#0d1a13" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
 
@@ -120,7 +121,7 @@ details[open] .pl{transform:rotate(45deg)}
 </section>
 </div>
 
-<section id="offerte" style="background: #fffefa; border-top: 1px solid rgba(41,44,45,.08)">
+<section id="offerte" style="background: #fffefa">
 <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px">
 <h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -0.01em">Cosa c'è nell’abbonamento</h2>
@@ -148,10 +149,16 @@ details[open] .pl{transform:rotate(45deg)}
 <a class="btn" href="#modulo" style="margin-top: auto; display: inline-flex; justify-content: center; align-items: center; min-height: 52px; border-radius: 10px; background: #a74f24; color: #fffefa; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: inset 0 0 0 1px #a74f24">Scelgo l’offerta salone</a>
 </article>
 
-<aside style="align-self: start; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; box-shadow: inset 0 0 0 1px rgba(41,44,45,.1)">
-<h3 style="margin: 0; font-size: 20px; font-weight: 600">Non è incluso</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #484842">L’hardware per la cassa: lo paghi una volta sola, al prezzo di listino Custom meno il 20%. E il POS per i pagamenti con carta: puoi tenere il tuo.</p>
-<div style="height: 1px; background: rgba(41,44,45,.1)"></div>
+<aside style="align-self: start; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 16px; background: #fbeee4">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #8c3d19">Solo per Natale</p>
+<h3 style="margin: 0; font-size: 22px; font-weight: 600">In più ti diamo</h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid rgba(167,79,36,.18)"><span style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.1; color: #a74f24; font-variant-numeric: tabular-nums">1 mese</span><span style="font-size: 16px; font-weight: 600">gratis</span></span><span style="font-size: 15px; line-height: 1.5; color: #484842">Il primo mese non lo paghi: 75 € che restano a te.</span></li>
+<li style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid rgba(167,79,36,.18)"><span style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.1; color: #a74f24; font-variant-numeric: tabular-nums">+150</span><span style="font-size: 16px; font-weight: 600">minuti AI ogni mese</span></span><span style="font-size: 15px; line-height: 1.5; color: #484842">Inclusi nel prezzo. Se ne usi di più, 0,35 €/min.</span></li>
+<li style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0; border-top: 1px solid rgba(167,79,36,.18)"><span style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap"><span style="font-family: Unbounded, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.1; color: #a74f24; font-variant-numeric: tabular-nums">−20%</span><span style="font-size: 16px; font-weight: 600">sull’hardware cassa</span></span><span style="font-size: 15px; line-height: 1.5; color: #484842">Silk e cassa fiscale al listino Custom meno il 20%, una tantum.</span></li>
+</ul>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #625f58">Il POS per le carte non è compreso: puoi tenere il tuo.</p>
+<div style="height: 1px; background: rgba(167,79,36,.18)"></div>
 <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #484842">Hai un ristorante o una pizzeria?</p>
 <a href="/natale/ristoranti/" style="font-weight: 600; font-size: 16px">Guarda l’offerta ristoranti a 90 €/mese</a>
 </aside>
