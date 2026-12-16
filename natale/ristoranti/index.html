@@ -13,6 +13,13 @@
   gtag('config', 'AW-18637514285');
   try { if (localStorage.getItem('yz-consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted', 'ad_storage': 'granted', 'ad_user_data': 'granted', 'ad_personalization': 'granted'}); } } catch (e) {}
 </script>
+<!-- META PIXEL (parte solo col consenso, stessa chiave yz-consent) -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  try { if (localStorage.getItem('yz-consent') !== 'granted') fbq('consent', 'revoke'); } catch (e) { fbq('consent', 'revoke'); }
+  fbq('init', '1636741881074800');
+  fbq('track', 'PageView');
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f6f2">
 <link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -384,6 +391,6 @@ details[open] .pl{transform:rotate(45deg)}
   });
 })();
 </script>
-<script defer src="/yz-consent.js?v=20261024"></script>
+<script defer src="/yz-consent.js?v=20261216"></script>
 </body>
 </html>

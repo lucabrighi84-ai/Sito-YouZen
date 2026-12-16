@@ -128,7 +128,7 @@
     box.setAttribute("aria-label", "Preferenze cookie");
     box.hidden = true;
     box.innerHTML =
-      '<p>Usiamo cookie tecnici e, solo col tuo consenso, cookie di analisi (Google Analytics) '
+      '<p>Usiamo cookie tecnici e, solo col tuo consenso, cookie di analisi e di marketing (Google, Meta) '
       + 'per migliorare il sito. <a href="' + PRIVACY_URL + '">Privacy &amp; Cookie</a></p>'
       + '<div class="yz-cookie-btns">'
       + '<button type="button" class="yz-cb-rej">Rifiuta</button>'
@@ -141,6 +141,7 @@
   }
 
   function updateGtag(granted) {
+    if (typeof window.fbq === "function") window.fbq("consent", granted ? "grant" : "revoke");
     if (typeof window.gtag !== "function") return;
     var v = granted ? "granted" : "denied";
     window.gtag("consent", "update", {
