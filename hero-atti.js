@@ -11,7 +11,9 @@
 
   function progresso() {
     const r = show.getBoundingClientRect();
-    p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    // con la seta (hero-seta.js) l'ultimo tratto della hero serve alla seta e non conta negli atti
+    const ex = innerHeight * (+show.dataset.extra || 0), pr = -r.top / (r.height - innerHeight);
+    p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight - ex)));
     // atto 1 breve: la prima scrollata cambia gia' qualcosa
     const nuovo = p < .1 ? 1 : p < .5 ? 2 : 3;
     palco.style.setProperty("--p1", Math.min(1, p / .1));
@@ -27,7 +29,7 @@
     foto.style.setProperty("--r", (rr * 85) + "%");
     alone.style.setProperty("--glow", atto === 2 ? 1 : atto === 3 ? .35 : .75);
     agenda.classList.toggle("atterrato", p > .6);
-    document.body.classList.toggle("hx-sopra", r.bottom > 90 && p < .92);
+    document.body.classList.toggle("hx-sopra", r.bottom > 90 && (ex ? pr < .88 : p < .92));
   }
   let raf = 0;
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; progresso(); }); }, { passive: true });
