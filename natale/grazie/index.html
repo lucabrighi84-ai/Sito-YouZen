@@ -114,7 +114,7 @@ a{color:#a74f24}a:hover{color:#8c3d19}
 </div>
 </main>
 </div>
-<script>if (new URLSearchParams(location.search).get('o') === 'saloni') { document.getElementById('torna-offerta').href = '/natale/saloni/'; document.querySelector('header a').href = '/natale/saloni/'; }</script>
+<script>var o = new URLSearchParams(location.search).get('o'); if (o === 'saloni' || o === 'professionisti') { document.getElementById('torna-offerta').href = '/natale/' + o + '/'; document.querySelector('header a').href = '/natale/' + o + '/'; }</script>
 <script defer src="/yz-consent.js?v=20261216"></script>
 </body>
 </html>
