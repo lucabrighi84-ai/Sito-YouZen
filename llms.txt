@@ -46,7 +46,7 @@ Il [listino YouZen](https://youzen.it/gestionale-prezzi/) è uguale per ristoran
 - **Gestionale per ristoranti** a 960 € l’anno, solo pagamento annuale. Include prenotazioni online, gestione tavoli, menu digitale, asporto, app comande, CRM, analisi e marketing, con chiusura del conto e registrazione dell’incasso.
 - **Gestionale per saloni** a 800 € l’anno, solo pagamento annuale. Include prenotazioni online, agenda per professionista, listino servizi, pannello reception, scheda tecnica cliente, analisi e marketing, con chiusura del conto e registrazione dell’incasso.
 - **Modulo fiscale** per ristoranti e saloni, incluso nel gestionale. Comprende cassa digitale, scontrini, fatture elettroniche e invio dei corrispettivi all’Agenzia delle Entrate. Puoi mantenere il POS che usi già o integrare un modello compatibile.
-- **Voce AI:** 0,30 €/min, 0,25 €/min da 1.500 minuti al mese o con formula annuale, 0,20 €/min da 4.000 minuti al mese. I minuti extra costano 0,35 €/min.
+- **Voce AI:** 0,30 €/min, 0,25 €/min da 1.500 minuti al mese o con formula annuale, 0,20 €/min da 4.000 minuti al mese. I minuti extra costano 0,35 €/min, 0,20 €/min con il pacchetto da 1.500 minuti.
 - **Attivazione Voce AI:** 500 € una tantum fino al 31 dicembre 2026, poi 1.000 €. Inclusa se abbinata al gestionale.
 - **WhatsApp:** pacchetti una tantum da 50 messaggi a 5 €, 250 a 15 € o 1.000 a 50 €. I crediti non scadono.
 - **Opzioni Voce AI:** centralino a 25 €/mese e messaggi diretti Instagram e Facebook a 5 €/mese.
